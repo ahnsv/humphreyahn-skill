@@ -8,11 +8,19 @@ disable-model-invocation: true
 ## Use this when
 
 - a part of conversation needs to get delivered to other counterparts
-- user asked to copy to clipboard
+- "copy that to clipboard plz", which is how this usually arrives. The draft
+  is almost always already in the previous turn, so this reformats and stages
+  it rather than writing something new.
 
 ## Do not use this when
 
 a target channel/medium and message type has a fixed template
+
+The template owns the message, and usually a skill owns the template. A data
+incident going to #datascience is the live example: it has a fixed opening,
+its updates belong in the original thread rather than as a new post, and
+`communicate-incident` already carries both. Call the Skill tool with that
+instead of reformatting by hand.
 
 ## Principles
 
@@ -23,6 +31,9 @@ a target channel/medium and message type has a fixed template
 - Being tagged is stressful. Tag only the person who has to act.
 - Find where the text is going and read what was said there already. The
   thread sets the register, the vocabulary and what counts as old news.
+- Ask first, reason second, and keep the reason brief. Close with the
+  question you want answered. A draft that opens with background and buries
+  the ask comes back as "that's too long".
 - The destination's own format wins over any personal default. Where a house
   template exists, follow it exactly, including the parts you would not write
   yourself. The incident playbook opens with a warning emoji; that is the
@@ -30,10 +41,11 @@ a target channel/medium and message type has a fixed template
 
 ## Rules
 
-1. Include a backlink to a key reference, and check it resolves **for the
-   audience**. A link only you can open advertises context and then withholds
-   it, which is worse than no link. Cite the shared doc or the stable ID,
-   never a private plan or a pointer to this session.
+1. Link every reference, not only the important one: PR numbers, ticket IDs,
+   Slack threads, run URLs. Check each target matches its label and opens
+   **for the audience**. A link only you can open advertises context and then
+   withholds it, which is worse than no link. Cite the shared doc or the
+   stable ID, never a private plan or a pointer to this session.
 2. Carry nothing the audience is not cleared for: credentials, customer
    names, PII, anything from a private channel or an unannounced incident.
    This is the one rule with no judgement call in it. When in doubt, cut it
@@ -46,28 +58,32 @@ a target channel/medium and message type has a fixed template
 
 ## Slack
 
-Slack renders mrkdwn, not Markdown. The conversions:
+**Paste Markdown.** Slack's composer converts `**bold**`, `[label](url)` and
+nested bullets as they land. That is the format to produce: a draft written
+in `<url|label>` came back as "can you use just markdown format? the link
+message format is broken."
 
-| Markdown | mrkdwn |
+`<url|label>` is correct only for a message sent **through the API**, where
+no composer runs to do the conversion. This skill stages text for a human to
+paste, so it is the wrong format here.
+
+Two things Slack lacks whatever you paste:
+
+| Markdown | in Slack |
 | --- | --- |
-| `**bold**` | `*bold*` |
-| `*italic*` or `_italic_` | `_italic_` |
-| `[label](url)` | `<url\|label>` |
-| `# Heading` | a bold line, there are no headings |
-| `- item` | `•` item, indent nested levels with spaces |
-| a table | one line per row, there are no tables |
+| `# Heading` | no headings, use a bold line |
+| a table | no tables, one line per row |
 
-**Write the characters, not their entities.** The text goes on the clipboard
-for a human to paste into the composer, where `&gt;`, `&lt;` and `&amp;`
-render as themselves rather than as `>`, `<` and `&`. A blockquote is `>`.
-(Posting through the API escapes them; pasting does not, and this skill
-pastes.)
+**Write characters, not entities.** `&gt;`, `&lt;` and `&amp;` paste
+literally rather than as `>`, `<` and `&`. A blockquote is `>`.
 
-**Resolve every handle, never guess one.** A wrong `@name` pings a stranger,
-which costs more than leaving the tag out. Look each one up with
-`slack_search_users`. Where the person is not found, leave `@?name` in the
-text and say which ones need fixing, so the gap is visible before it is
-posted.
+**A pasted @mention notifies nobody.** It arrives as plain text, so resolving
+the handle first buys nothing. Leave the name as written, and list every
+mention Humphrey has to retype and pick from Slack's autocomplete.
+
+**Keep link labels plain.** Inline code inside a label splits the link, and
+only the part before the code stays clickable. Leave a blank line between the
+last bullet and a closing paragraph, or they run together.
 
 ## Email
 
@@ -102,5 +118,18 @@ Humphrey can read what he is about to paste.
 The clipboard carries the message body and its backlink, nothing else: no
 preamble, no "here you go", no code fence. What is on the clipboard is what
 goes in the composer, so anything you would not want pasted does not belong
-there. Notes to Humphrey (handles that need fixing, what was cut under Rule
-2, where it is going) go in the conversation, never on the clipboard.
+there. Notes to Humphrey go in the conversation, never on the clipboard.
+
+Strip the display markup the draft was shown with. A draft quoted back at
+him as `> ...` must reach the clipboard unquoted, or it pastes into GitHub as
+a blockquote.
+
+End with a short **Before you post** list, because every draft he has
+accepted ended with one:
+
+- placeholders still to fill
+- any claim you could not verify, named as such
+- mentions he has to retype
+- decisions left to him
+- anything Rule 2 cut
+- what the clipboard held before you overwrote it, when it held something
