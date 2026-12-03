@@ -1,6 +1,6 @@
 ---
 name: copy-to-clipboard
-description: "Rephrase or reformat text into an optimized format for target medium"
+description: "Reformat text for its destination and put it on the clipboard"
 argument-hint: "[default: slack] slack | email | plaintext"
 disable-model-invocation: true
 ---
@@ -93,3 +93,14 @@ The fallback for a commit message, a ticket field, a terminal paste, a review
 comment. No markup survives, so nothing may depend on it: no bold, no label
 links, no tables. URLs go in bare. Wrap at 72 columns, because the
 destination usually will not.
+
+## Hand-off
+
+Pipe the finished text through `pbcopy`, then show it in the conversation so
+Humphrey can read what he is about to paste.
+
+The clipboard carries the message body and its backlink, nothing else: no
+preamble, no "here you go", no code fence. What is on the clipboard is what
+goes in the composer, so anything you would not want pasted does not belong
+there. Notes to Humphrey (handles that need fixing, what was cut under Rule
+2, where it is going) go in the conversation, never on the clipboard.
