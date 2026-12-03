@@ -10,19 +10,39 @@ disable-model-invocation: true
 - a part of conversation needs to get delivered to other counterparts
 - user asked to copy to clipboard
 
+Not for a data incident going to #datascience. That has a fixed template, a
+thread discipline and a skill of its own: call the Skill tool with
+"communicate-incident" instead.
+
 ## Principles
 
-- Follow ASD-STE100's guide to choose words and write sentences.
-- Do not alter original meaning when we reformat.
-- Being tagged is stressful. Tag only person who is needed.
-- Aware of context of conversation as much as we need.
+- Call the Skill tool with "writing-style" to choose words and build sentences.
+- Reformatting changes the shape, never the meaning.
+- The reader starts with none of this conversation. Every term, ID and name
+  they cannot resolve on their own is either explained in line or cut.
+- Being tagged is stressful. Tag only the person who has to act.
+- Find where the text is going and read what was said there already. The
+  thread sets the register, the vocabulary and what counts as old news.
+- The destination's own format wins over any personal default. Where a house
+  template exists, follow it exactly, including the parts you would not write
+  yourself. The incident playbook opens with a warning emoji; that is the
+  playbook's call, not yours to tidy away.
 
 ## Rules
 
-1. Include a valid backlink to a key reference.
-2. Do not post yourself. Let user post it.
-3. Track where it's posted.
-4. Keep a ledger at <proper-location-for-skill>/.logs/<universal-session-id>/log.json. Doesn't need to be a json tho.
+1. Include a backlink to a key reference, and check it resolves **for the
+   audience**. A link only you can open advertises context and then withholds
+   it, which is worse than no link. Cite the shared doc or the stable ID,
+   never a private plan or a pointer to this session.
+2. Carry nothing the audience is not cleared for: credentials, customer
+   names, PII, anything from a private channel or an unannounced incident.
+   This is the one rule with no judgement call in it. When in doubt, cut it
+   and say what was cut.
+3. Do not post it yourself. Hand it over and let Humphrey send it.
+4. Track where it's posted.
+5. Keep a ledger at `~/.claude/logs/copy-to-clipboard.md`, creating the
+   directory on first use. One line per hand-off: date, destination,
+   one-line subject, backlink. Markdown, not JSON.
 
 ## Slack
 
@@ -51,4 +71,25 @@ posted.
 
 ## Email
 
-## What else?
+The subject line is the whole message for most readers. Make it the finding,
+not the topic: "Sweeps need a re-run for Nov 28-30" rather than "Sweeps
+update".
+
+Put the ask in the first two lines. That is roughly what a phone preview
+shows, and a reader who stops there should still know what you want from
+them.
+
+No Markdown. Mail clients render plain text or HTML, so `**bold**` and
+`[label](url)` arrive literally. Write the URL out in full, and separate
+points with blank lines rather than `#` headings.
+
+Say why each recipient is there. Someone who has to act goes on To and is
+named in the ask; someone who only has to know goes on CC. A reader who
+cannot tell which one they are will assume the other.
+
+## Plaintext
+
+The fallback for a commit message, a ticket field, a terminal paste, a review
+comment. No markup survives, so nothing may depend on it: no bold, no label
+links, no tables. URLs go in bare. Wrap at 72 columns, because the
+destination usually will not.
