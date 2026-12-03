@@ -10,9 +10,9 @@ disable-model-invocation: true
 - a part of conversation needs to get delivered to other counterparts
 - user asked to copy to clipboard
 
-Not for a data incident going to #datascience. That has a fixed template, a
-thread discipline and a skill of its own: call the Skill tool with
-"communicate-incident" instead.
+## Do not use this when
+
+a target channel/medium and message type has a fixed template
 
 ## Principles
 
